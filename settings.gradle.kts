@@ -47,6 +47,8 @@ rootProject.name = "HiJean"
 include(":app")
 
 include(":feature:today")
+include(":feature:chores")
+include(":feature:progress")
 include(":feature:settings")
 
 include(":feature:root")

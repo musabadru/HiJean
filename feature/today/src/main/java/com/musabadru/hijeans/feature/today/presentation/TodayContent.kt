@@ -55,10 +55,9 @@ import com.musabadru.hijeans.core.domain.chores.ChoreArea
 import com.musabadru.hijeans.core.domain.chores.Difficulty
 import com.musabadru.hijeans.core.domain.chores.LevelCurve
 import com.musabadru.hijeans.core.domain.chores.RecurrenceType
-import com.musabadru.hijeans.core.resources.Icons as HiJeanIcons
 import com.musabadru.hijeans.core.resources.R
-import com.musabadru.hijeans.core.resources.icons.Settings
 import com.musabadru.hijeans.core.ui.chores.ChoreIcons
+import com.musabadru.hijeans.core.ui.chores.HiJeanBottomBar
 import com.musabadru.hijeans.core.ui.utils.helper.AppToastHost
 import com.musabadru.hijeans.core.ui.utils.navigation.Screen
 import com.musabadru.hijeans.feature.today.presentation.screenLogic.DoneChore
@@ -91,14 +90,10 @@ fun TodayContent(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
-                actions = {
-                    IconButton(onClick = { component.onNavigate(Screen.Settings()) }) {
-                        Icon(HiJeanIcons.Rounded.Settings, contentDescription = null)
-                    }
-                }
-            )
+            TopAppBar(title = { Text(stringResource(R.string.app_name)) })
+        },
+        bottomBar = {
+            HiJeanBottomBar(current = Screen.Main, onNavigate = component.onNavigate)
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddSheet = true }) {

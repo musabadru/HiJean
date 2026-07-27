@@ -78,11 +78,10 @@ class RootComponent @AssistedInject internal constructor(
         navController.pushNew(screen)
     }
 
+    /** Tab-style navigation: replaces the whole stack so switching tabs never grows it. */
     fun navigateToNew(screen: Screen) {
-        if (childStack.items.lastOrNull()?.configuration != Screen.Main) {
-            navigateBack()
-        }
-        navController.pushNew(screen)
+        if (childStack.items.lastOrNull()?.configuration == screen) return
+        navController.navigate { listOf(screen) }
     }
 
     fun navigateBack() {

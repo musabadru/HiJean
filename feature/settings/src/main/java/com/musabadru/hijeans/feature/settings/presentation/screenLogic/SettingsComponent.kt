@@ -9,6 +9,7 @@ import com.musabadru.hijeans.core.settings.domain.SettingsManager
 import com.musabadru.hijeans.core.settings.domain.model.NightMode
 import com.musabadru.hijeans.core.settings.domain.model.SettingsState
 import com.musabadru.hijeans.core.ui.utils.BaseComponent
+import com.musabadru.hijeans.core.ui.utils.navigation.Screen
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -20,6 +21,7 @@ class SettingsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: (() -> Unit)?,
     @Assisted val initialSearchQuery: String,
+    @Assisted val onNavigate: (Screen) -> Unit,
     private val settingsManager: SettingsManager,
     dispatchersHolder: DispatchersHolder,
 ) : BaseComponent(dispatchersHolder, componentContext) {
@@ -79,6 +81,7 @@ class SettingsComponent @AssistedInject internal constructor(
             componentContext: ComponentContext,
             onGoBack: (() -> Unit)?,
             initialSearchQuery: String,
+            onNavigate: (Screen) -> Unit,
         ): SettingsComponent
     }
 

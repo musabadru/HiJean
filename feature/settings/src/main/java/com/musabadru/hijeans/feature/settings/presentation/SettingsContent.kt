@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import com.musabadru.hijeans.core.resources.Icons
 import com.musabadru.hijeans.core.resources.icons.ArrowBack
 import com.musabadru.hijeans.core.settings.domain.model.NightMode
+import com.musabadru.hijeans.core.ui.chores.HiJeanBottomBar
+import com.musabadru.hijeans.core.ui.utils.navigation.Screen
 import com.musabadru.hijeans.feature.settings.presentation.screenLogic.SettingsComponent
 import kotlin.math.roundToInt
 
@@ -63,6 +65,9 @@ fun SettingsContent(
                     }
                 }
             )
+        },
+        bottomBar = {
+            HiJeanBottomBar(current = Screen.Settings(), onNavigate = component.onNavigate)
         }
     ) { padding ->
         LazyColumn(modifier = Modifier.padding(padding)) {

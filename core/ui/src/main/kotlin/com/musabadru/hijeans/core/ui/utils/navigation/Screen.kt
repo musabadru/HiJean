@@ -30,7 +30,13 @@ sealed class Screen(
     @Serializable
     data object Main : Screen(id = -1)
 
+    @Serializable
+    data object Chores : Screen(id = -4)
+
+    @Serializable
+    data object Progress : Screen(id = -5)
+
     companion object {
-        val entries: List<Screen> by lazy { listOf(Main, Settings()) }
+        val entries: List<Screen> by lazy { listOf(Main, Chores, Progress, Settings()) }
     }
 }
